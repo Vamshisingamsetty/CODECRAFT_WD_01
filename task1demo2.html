@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Navigation Menu</title>
+  <style>
+    /* ---------- General Page Styles ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(120deg, #2b1055, #7597de);
+      min-height: 200vh; /* For scroll effect */
+      color: white;
+    }
+
+    /* ---------- Navigation Styles ---------- */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+      transition: background 0.3s, box-shadow 0.3s;
+      z-index: 1000;
+    }
+
+    nav.scrolled {
+      background: #6c63ff;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .logo {
+      font-size: 1.5em;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+
+    .logo:hover {
+      color: #ffcb05;
+    }
+
+    ul {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+    }
+
+    ul li {
+      position: relative;
+    }
+
+    ul li a {
+      text-decoration: none;
+      color: white;
+      font-weight: 500;
+      position: relative;
+      transition: color 0.3s;
+      padding: 10px 20px;
+      border-radius: 5px;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    /* Liquid Fill Animation */
+    ul li a::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 0;
+      background: linear-gradient(45deg, #ffcb05, #ff6b6b);
+      transition: height 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      z-index: -1;
+      border-radius: 5px;
+    }
+    
+    ul li a:hover::before {
+      height: 100%;
+    }
+    
+    ul li a:hover {
+      color: #2b1055;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(255, 203, 5, 0.3);
+    }
+
+    /* Original underline effect (optional) */
+    ul li a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -5px;
+      width: 0%;
+      height: 2px;
+      background: #ffcb05;
+      transition: width 0.3s;
+    }
+
+    ul li a:hover::after {
+      width: 100%;
+    }
+
+    /* ---------- Hero Section ---------- */
+    section {
+      padding-top: 120px;
+      text-align: center;
+    }
+
+    section h1 {
+      font-size: 3em;
+      margin-bottom: 10px;
+      animation: fadeIn 1.2s ease;
+    }
+
+    section p {
+      font-size: 1.2em;
+      color: #f5f5f5;
+      max-width: 600px;
+      margin: auto;
+      animation: fadeIn 2s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ---------- Content Sections ---------- */
+    .content-section {
+      max-width: 1000px;
+      margin: 50px auto;
+      padding: 40px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      backdrop-filter: blur(5px);
+    }
+
+    .content-section h2 {
+      margin-bottom: 20px;
+      color: #ffcb05;
+    }
+
+    .content-section p {
+      margin-bottom: 15px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+  <nav id="navbar">
+    <div class="logo">WEBSITE NAME</div>
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Services</a></li>
+      <li><a href="#">Portfolio</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section>
+    <h1>Welcome to My Interactive Page</h1>
+    <p>
+      Scroll down or hover over the menu to see interactive effects in action. This
+      page demonstrates how HTML, CSS, and JavaScript work together to build
+      a stylish and responsive navigation bar.
+    </p>
+  </section>
+
+  <div class="content-section">
+    <h2>HOVERING MENU ITEMS</h2>
+    <p>Try hovering over the menu items to see the effect!!</p>
+    <p> Lorem ipsum, dolor sit amet consectetur adipisicing elit. Aut ipsam, vel necessitatibus dolorum maiores eos temporibus qui iure modi facere.</p>
+  </div>
+
+  <div class="content-section">
+    <h2>Scroll Effect</h2>
+    <p>As you scroll down, the navigation background changes color to provide visual feedback and improve contrast.</p>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Accusamus necessitatibus quasi possimus reiciendis illum minima reprehenderit recusandae aspernatur rerum laboriosam praesentium voluptatem, qui odit dolore laudantium inventore eligendi sunt nobis molestiae asperiores. Hic veritatis iste temporibus facere accusamus voluptatum doloribus.</p>
+  </div>
+
+
+  <script>
+    // ---------- Change Navbar Color on Scroll ----------
+    const navbar = document.getElementById('navbar');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+  </script>
+
+</body>
+</html>
